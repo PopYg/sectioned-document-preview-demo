@@ -1,0 +1,266 @@
+:root {
+  --bg: #eef2f9;
+  --panel: #ffffff;
+  --sheet: #ffffff;
+  --border: #d8dfeb;
+  --text: #192a40;
+  --muted: #607089;
+  --primary: #0f5ca8;
+  --primary-dark: #0a467f;
+  --secondary: #475569;
+  --shadow: 0 16px 30px rgba(15, 23, 42, 0.09);
+  --sans: "Segoe UI", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+  --mono: "Consolas", "Courier New", monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--sans);
+  background:
+    radial-gradient(circle at 12% 7%, rgba(15, 92, 168, 0.17), transparent 42%),
+    radial-gradient(circle at 88% 12%, rgba(71, 85, 105, 0.15), transparent 45%),
+    var(--bg);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.page {
+  width: min(1340px, 100%);
+  margin: 0 auto;
+  padding: 24px 16px 34px;
+}
+
+.page-header h1 {
+  margin: 0;
+  font-size: clamp(28px, 4vw, 43px);
+  letter-spacing: -0.02em;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.lead {
+  margin: 10px 0 0;
+  max-width: 860px;
+  color: var(--muted);
+  line-height: 1.58;
+}
+
+.workspace {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: minmax(300px, 360px) 1fr;
+  gap: 14px;
+}
+
+.panel {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.controls {
+  padding: 14px;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  max-height: calc(100vh - 60px);
+  overflow-y: auto;
+}
+
+.controls h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.field {
+  display: grid;
+  gap: 5px;
+}
+
+.field span {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 10px;
+  font-size: 14px;
+  font-family: inherit;
+  background: #fff;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.button-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.button {
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.button.primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.button.primary:hover {
+  background: var(--primary-dark);
+}
+
+.button.secondary {
+  border-color: var(--border);
+  background: #f8fbff;
+  color: var(--secondary);
+}
+
+.preview-area {
+  min-height: 600px;
+}
+
+.document-sheet {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px;
+  background: var(--sheet);
+  box-shadow: var(--shadow);
+}
+
+.sheet-head {
+  border-bottom: 2px solid #dbe7f7;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+}
+
+.sheet-title {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.sheet-subtitle {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+
+.sheet-meta {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.sheet-section {
+  margin-top: 12px;
+}
+
+.sheet-section h3 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.section-note {
+  margin: 6px 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.sheet-section table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 6px;
+}
+
+.sheet-section tr {
+  border-bottom: 1px solid var(--border);
+}
+
+.sheet-section th,
+.sheet-section td {
+  padding: 8px;
+  text-align: left;
+  font-size: 14px;
+  vertical-align: top;
+}
+
+.sheet-section th {
+  width: 180px;
+  background: #f7fbff;
+}
+
+@media (max-width: 980px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .controls {
+    max-height: none;
+  }
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+
+  .no-print,
+  .controls,
+  .page-header {
+    display: none !important;
+  }
+
+  .page {
+    width: 100%;
+    padding: 0;
+    margin: 0;
+  }
+
+  .workspace {
+    display: block;
+    margin: 0;
+  }
+
+  .document-sheet {
+    box-shadow: none;
+    border: none;
+    border-radius: 0;
+    padding: 10mm;
+  }
+
+  .sheet-section {
+    break-inside: avoid;
+  }
+}
